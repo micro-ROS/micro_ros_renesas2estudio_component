@@ -11,7 +11,10 @@ endif
 
 X_CC := arm-none-eabi-gcc
 X_CXX := arm-none-eabi-g++
-CFLAGS_INTERNAL := $(RET_CFLAGS) -w -DCLOCK_MONOTONIC=0 -D'__attribute__(x)='
+# The Micro XRCE-DDS Client (ros2 branch) calls clock_gettime(), which newlib does not
+# declare on bare metal. That is an error since GCC 14. Remove this once
+# eProsima/Micro-XRCE-DDS-Client#435 is merged.
+CFLAGS_INTERNAL := $(RET_CFLAGS) -w -DCLOCK_MONOTONIC=0 -D'__attribute__(x)=' -Wno-error=implicit-function-declaration
 CXXFLAGS_INTERNAL := $(RET_CFLAGS) -w -DCLOCK_MONOTONIC=0 -D'__attribute__(x)='
 
 all: $(INSTALL_DIR)/libmicroros.a
